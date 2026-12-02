@@ -104,6 +104,18 @@ form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2p
 .bk .go span.hot{color:#fff;background:#d9541e;border-radius:999px;padding:3px 10px;font-weight:900}
 .bk .go span.end{color:#fff;background:#9a9a96;border-radius:999px;padding:3px 10px;font-weight:900}
 .hit .sub{word-break:keep-all}
+.ev{display:block;background:linear-gradient(135deg,#e0621f,#b8401a);border-radius:18px;padding:20px 18px 18px;margin-bottom:12px;color:#fff;text-decoration:none;box-shadow:0 3px 10px rgba(184,64,26,.25);transition:transform .08s}
+.ev:active{transform:scale(.985)}
+.ev .top{display:flex;align-items:center;gap:8px}
+.ev .tag{font-size:13px;font-weight:900;letter-spacing:.12em;background:#fff;color:#c24a1c;border-radius:999px;padding:4px 11px}
+.ev .dd{margin-left:auto;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ev .tt{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.3;margin:13px 0 8px}
+.ev .tt em{font-style:normal;color:#ffe08a}
+@media(max-width:370px){.ev .tt{font-size:21px}}
+.ev .sub{font-size:14.5px;line-height:1.6;color:#ffeadf;word-break:keep-all}
+.ev .sub b{color:#fff;font-weight:900}
+.ev .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;background:#fff;color:#c24a1c;border-radius:12px;padding:14px 16px;font-size:16.5px;font-weight:900}
+.hit{margin-top:18px}
 .foot{text-align:center;font-size:11.5px;color:#9a9a96;margin-top:22px;line-height:1.6}
 </style>
 </head>
@@ -115,6 +127,14 @@ form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2p
     <div class="en">FIRST CLASS SOLUTION</div>
     <div class="tags"><b>신검단중앙역</b><b>초·중·고 수학</b><b>2026. 12. 1 개원</b></div>
   </div>
+
+  <!-- 개원 EVENT(손으로 관리). 1월 등록 기간이 끝나면 이 카드를 지울 것 -->
+  <a class="ev" href="https://m.blog.naver.com/firstclassmath_2026/224500921290" target="_blank" rel="noopener">
+    <div class="top"><span class="tag">EVENT</span><span class="dd">12월·1월 등록</span></div>
+    <b class="tt">첫 달 수강료 <em>50% OFF</em></b>
+    <div class="sub">겨울방학 특강비도 50% · 교습비 전부 공개<br>예) 중등 24만 → <b>12만 원</b> · 고1 32만 → <b>16만 원</b></div>
+    <div class="go">자세히 보기 <span>›</span></div>
+  </a>
 
   <!-- 11/28 상담 예약. 시간이 다 지나거나 모두 차면 아래 스크립트가 이 카드를 숨긴다 -->
   <a class="bk" id="bk" href="booking/">
@@ -128,14 +148,6 @@ form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2p
     <div class="go">예약하러 가기 <span id="bk_st">›</span></div>
   </a>
 
-  <!-- 적중 예고(손으로 관리). 11/22 공개 글이 나오면 링크를 공개 글로 바꿀 것 -->
-  <div class="hit">
-    <div class="hd"><b>기말 적중 예상 10문항</b><span class="dd" id="hit_dd">11/22(일) 전격 공개</span></div>
-    <div class="sub">학교별 출제 경향을 철저히 분석해 엄선한 10문항 + 전 문항 풀이 · 고1 공통수학2 · 고2 미적분Ⅰ</div>
-    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480839990" target="_blank" rel="noopener"><img src="blog/t_hit_ara.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>아라고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
-    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480845331" target="_blank" rel="noopener"><img src="blog/t_hit_ieum.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>이음고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
-    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480850369" target="_blank" rel="noopener"><img src="blog/t_hit_wondang.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>원당고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
-  </div>
   <script>// 11/28 예약 현황: 시작 시각이 지난 시간은 마감으로 센다. 절반 이상 마감이면 '마감임박', 모두 마감이면 카드를 숨긴다 (주소는 booking/index.html의 API와 같음)
   (function(){var SL=["10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30"],q=new URLSearchParams(location.search).get("now"),
     now=q?Date.parse(q+":00+09:00"):Date.now(),past=function(t){return now>=Date.parse("2026-11-28T"+t+":00+09:00")},
@@ -146,8 +158,6 @@ form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2p
     var c=s.counts||{},n=SL.filter(t=>past(t)||(c[t]||0)>=s.cap).length,e=document.getElementById("bk_st");
     if(n>=SL.length)return hide(); if(n*2>=SL.length){e.textContent="마감임박";e.className="hot";}
   }).catch(()=>{});})()</script>
-  <script>(function(){var d=Math.ceil((new Date(2026,10,22)-new Date().setHours(0,0,0,0))/864e5),e=document.getElementById("hit_dd");
-    if(d>0)e.textContent="D-"+d+" · 11/22(일)";else if(d===0)e.textContent="오늘 공개!";else e.textContent="공개 중";})()</script>
 
   <div class="sec">전화 상담</div>
   <a class="btn main" id="tel_high"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
@@ -162,6 +172,17 @@ form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2p
     <span class="tx"><b>상담 신청서</b><small>작성해 보내 주시면 먼저 연락드립니다</small></span><span class="ar">›</span></a>
   <a class="btn" id="kakao_add"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.3 3.1-6 7-6s7 2.7 7 6M19 8v6M16 11h6"/></svg></span>
     <span class="tx"><b>카카오톡 채널 추가</b><small>개원 소식·수업 안내 받기</small></span><span class="ar">›</span></a>
+
+  <!-- 적중 예고(손으로 관리). 11/22 공개 글이 나오면 링크를 공개 글로 바꿀 것 -->
+  <div class="hit">
+    <div class="hd"><b>기말 적중 예상 10문항</b><span class="dd" id="hit_dd">11/22(일) 전격 공개</span></div>
+    <div class="sub">학교별 출제 경향을 철저히 분석해 엄선한 10문항 + 전 문항 풀이 · 고1 공통수학2 · 고2 미적분Ⅰ</div>
+    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480839990" target="_blank" rel="noopener"><img src="blog/t_hit_ara.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>아라고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
+    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480845331" target="_blank" rel="noopener"><img src="blog/t_hit_ieum.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>이음고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
+    <a class="post c-hit" href="https://m.blog.naver.com/firstclassmath_2026/224480850369" target="_blank" rel="noopener"><img src="blog/t_hit_wondang.jpg" alt="" loading="lazy"><span class="tx"><small>11/22(일) 공개</small><b>원당고 기말 적중 예상 10문항</b></span><span class="ar">›</span></a>
+  </div>
+  <script>(function(){var d=Math.ceil((new Date(2026,10,22)-new Date().setHours(0,0,0,0))/864e5),e=document.getElementById("hit_dd");
+    if(d>0)e.textContent="D-"+d+" · 11/22(일)";else if(d===0)e.textContent="오늘 공개!";else e.textContent="공개 중";})()</script>
 
   <!-- 블로그 공개 글 카드: 홍보\블로그\_sync_site_posts.py 가 자동으로 채움. 직접 고치지 말 것 -->
   <!--POSTS-->
